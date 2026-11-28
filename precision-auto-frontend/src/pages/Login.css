@@ -1,0 +1,800 @@
+/* ==========================================================================
+   PrecisionAuto - Dark Automotive Login
+   ========================================================================== */
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+
+  background: #030507;
+  color: #f8fafc;
+}
+
+
+/* ==========================================================================
+   LEFT HERO
+   ========================================================================== */
+
+.login-hero {
+  min-height: 100vh;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 52px 58px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 35% 65%,
+      rgba(37, 99, 235, 0.10),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(6, 182, 212, 0.06),
+      transparent 35%
+    ),
+    #030507;
+
+  border-right: 1px solid rgba(59, 130, 246, 0.18);
+}
+
+
+/* Subtle grid */
+
+.login-hero::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(59, 130, 246, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(59, 130, 246, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 36px 36px;
+}
+
+
+/* ==========================================================================
+   BRAND
+   ========================================================================== */
+
+.hero-brand {
+  position: relative;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  color: #f8fafc;
+
+  font-size: 1.7rem;
+  font-weight: 800;
+
+  letter-spacing: -0.04em;
+}
+
+.hero-brand .logo-car {
+  font-size: 2rem;
+}
+
+.hero-brand span span {
+  color: #3b82f6;
+}
+
+
+/* ==========================================================================
+   HERO CONTENT
+   ========================================================================== */
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  max-width: 700px;
+
+  margin: auto 0;
+}
+
+
+/* Badge */
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 17px;
+
+  margin-bottom: 22px;
+
+  background: rgba(37, 99, 235, 0.08);
+
+  border: 1px solid rgba(59, 130, 246, 0.65);
+
+  border-radius: 999px;
+
+  color: #60a5fa;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  letter-spacing: 0.05em;
+
+  text-transform: uppercase;
+
+  box-shadow:
+    0 0 20px rgba(37, 99, 235, 0.08);
+}
+
+
+/* Main heading */
+
+.hero-title {
+  margin: 0 0 20px;
+
+  color: #f8fafc !important;
+
+  font-size: clamp(2.6rem, 4vw, 4rem);
+
+  font-weight: 800;
+
+  line-height: 1.05;
+
+  letter-spacing: -0.045em;
+
+  background: none !important;
+
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+
+/* Make Vehicle blue */
+
+.hero-title {
+  /* Keep heading white */
+}
+
+
+/* Description */
+
+.hero-description {
+  max-width: 600px;
+
+  margin-bottom: 12px;
+
+  color: #94a3b8 !important;
+
+  font-size: 1.05rem;
+
+  line-height: 1.65;
+}
+
+
+/* ==========================================================================
+   REPAIR IMAGE
+   ========================================================================== */
+
+.repair-animation {
+  width: 100%;
+  max-width: 720px;
+  margin: 5px auto 0;
+  position: relative;
+  z-index: 5;
+  text-align: center;
+}
+
+
+.repair-scene-image {
+  display: block;
+
+  width: 105%;
+  max-width: 740px;
+  margin-left: -2.5%;
+  height: auto;
+
+  margin: 0 auto;
+
+  object-fit: contain;
+
+  border-radius: 20px;
+
+  filter:
+    drop-shadow(0 0 18px rgba(37, 99, 235, 0.22))
+    drop-shadow(0 15px 30px rgba(0, 0, 0, 0.6));
+
+  animation: repairSceneFloat 4s ease-in-out infinite;
+}
+
+
+/* Gentle movement */
+
+@keyframes repairSceneFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+
+/* ==========================================================================
+   REPAIR STATUS
+   ========================================================================== */
+
+.repair-status {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: -2px;
+
+  color: #94a3b8;
+
+  font-size: 0.85rem;
+
+  font-weight: 500;
+}
+
+
+.repair-status-dot {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  background: #10b981;
+
+  box-shadow:
+    0 0 8px rgba(16, 185, 129, 0.8),
+    0 0 0 5px rgba(16, 185, 129, 0.08);
+
+  animation: repairStatusPulse 1.5s ease-in-out infinite;
+}
+
+
+@keyframes repairStatusPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.hero-footer {
+  position: relative;
+
+  z-index: 5;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  color: #64748b;
+
+  font-size: 0.78rem;
+}
+
+
+/* ==========================================================================
+   RIGHT LOGIN PANEL
+   ========================================================================== */
+
+.login-panel {
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 45px 38px;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(37, 99, 235, 0.06),
+      transparent 45%
+    ),
+    #05080c;
+}
+
+
+/* ==========================================================================
+   LOGIN CARD
+   ========================================================================== */
+
+.login-card {
+  width: 100%;
+
+  max-width: 500px;
+
+  padding: 42px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 24, 39, 0.96),
+      rgba(7, 11, 17, 0.98)
+    );
+
+  border: 1px solid rgba(59, 130, 246, 0.38);
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 0 0 1px rgba(59, 130, 246, 0.04),
+    0 25px 70px rgba(0, 0, 0, 0.65),
+    0 0 45px rgba(37, 99, 235, 0.07);
+}
+
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.card-header {
+  margin-bottom: 28px;
+}
+
+
+.card-header h2 {
+  margin-bottom: 8px;
+
+  color: #f8fafc !important;
+
+  font-size: 1.9rem;
+
+  font-weight: 750;
+}
+
+
+.card-header p {
+  color: #94a3b8 !important;
+
+  font-size: 0.9rem;
+}
+
+
+/* ==========================================================================
+   AUTH TABS
+   ========================================================================== */
+
+.auth-tabs {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 5px;
+
+  padding: 4px;
+
+  margin-bottom: 25px;
+
+  background: #0b1119;
+
+  border: 1px solid #263244;
+
+  border-radius: 11px;
+}
+
+
+.auth-tab {
+  padding: 11px;
+
+  border-radius: 8px;
+
+  color: #94a3b8;
+
+  font-size: 0.9rem;
+
+  font-weight: 650;
+
+  transition: all 0.2s ease;
+}
+
+
+.auth-tab.active {
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #1769ff
+  );
+
+  box-shadow:
+    0 5px 18px rgba(37, 99, 235, 0.35);
+}
+
+
+.auth-tab:hover:not(.active) {
+  color: #f8fafc;
+
+  background: #151d29;
+}
+
+
+/* ==========================================================================
+   FORM
+   ========================================================================== */
+
+.auth-form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+
+.form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+
+.form-group label {
+  color: #e2e8f0;
+
+  font-size: 0.85rem;
+
+  font-weight: 600;
+}
+
+
+/* Input wrapper */
+
+.input-wrapper {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+}
+
+
+.input-icon {
+  position: absolute;
+
+  left: 14px;
+
+  z-index: 2;
+
+  color: #64748b;
+
+  font-size: 1rem;
+}
+
+
+/* Inputs */
+
+.auth-input,
+.auth-select {
+  width: 100%;
+
+  padding: 13px 14px 13px 42px;
+
+  background: #080d14;
+
+  border: 1px solid #334155;
+
+  border-radius: 10px;
+
+  outline: none;
+
+  color: #f8fafc;
+
+  font-size: 0.95rem;
+
+  transition: all 0.2s ease;
+}
+
+
+.auth-input::placeholder {
+  color: #64748b;
+}
+
+
+.auth-input:focus,
+.auth-select:focus {
+  border-color: #3b82f6;
+
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.13),
+    0 0 18px rgba(59, 130, 246, 0.08);
+}
+
+
+/* Select options */
+
+.auth-select option {
+  background: #0b1119;
+
+  color: #f8fafc;
+}
+
+
+/* ==========================================================================
+   SUBMIT BUTTON
+   ========================================================================== */
+
+.submit-btn {
+  width: 100%;
+
+  margin-top: 5px;
+
+  padding: 14px;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #3b82f6,
+    #1769ff
+  );
+
+  color: #ffffff;
+
+  font-size: 0.95rem;
+
+  font-weight: 700;
+
+  box-shadow:
+    0 7px 22px rgba(37, 99, 235, 0.3);
+
+  transition: all 0.2s ease;
+}
+
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  background: linear-gradient(
+    135deg,
+    #60a5fa,
+    #2563eb
+  );
+
+  box-shadow:
+    0 10px 28px rgba(37, 99, 235, 0.4);
+}
+
+
+/* ==========================================================================
+   DEMO LOGIN
+   ========================================================================== */
+
+.demo-helper {
+  margin-top: 25px;
+
+  padding: 16px;
+
+  background: #090f17;
+
+  border: 1px solid #263244;
+
+  border-radius: 12px;
+}
+
+
+.demo-helper-title {
+  display: block;
+
+  margin-bottom: 11px;
+
+  color: #94a3b8;
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.05em;
+}
+
+
+.demo-buttons {
+  display: flex;
+
+  gap: 10px;
+}
+
+
+.demo-btn {
+  flex: 1;
+
+  padding: 10px;
+
+  background: #0b1119;
+
+  border: 1px solid #334155;
+
+  border-radius: 9px;
+
+  color: #e2e8f0;
+
+  font-size: 0.8rem;
+
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+
+.demo-btn:hover {
+  border-color: #3b82f6;
+
+  color: #ffffff;
+
+  background: #111c2d;
+
+  box-shadow:
+    0 0 12px rgba(37, 99, 235, 0.12);
+}
+
+
+/* ==========================================================================
+   ALERTS
+   ========================================================================== */
+
+.auth-alert {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 12px 14px;
+
+  margin-bottom: 18px;
+
+  border-radius: 10px;
+
+  font-size: 0.85rem;
+}
+
+
+.auth-alert.error {
+  background: rgba(239, 68, 68, 0.1);
+
+  border: 1px solid rgba(239, 68, 68, 0.3);
+
+  color: #fca5a5;
+}
+
+
+.auth-alert.success {
+  background: rgba(16, 185, 129, 0.1);
+
+  border: 1px solid rgba(16, 185, 129, 0.3);
+
+  color: #6ee7b7;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+
+  .login-hero {
+    padding: 45px 38px;
+  }
+
+  .login-card {
+    padding: 32px;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+}
+
+
+@media (max-width: 960px) {
+
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-hero {
+    min-height: auto;
+
+    padding: 40px 25px;
+  }
+
+  .hero-content {
+    margin: 50px 0;
+  }
+
+  .login-panel {
+    min-height: auto;
+
+    padding: 35px 20px;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .hero-title {
+    font-size: 2.35rem;
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+  }
+
+  .hero-footer {
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    justify-content: flex-start;
+  }
+
+  .login-card {
+    padding: 25px 20px;
+  }
+
+  .demo-buttons {
+    flex-direction: column;
+  }
+}
+
+.registration-role-note {
+  margin: -4px 0 4px;
+  padding: 11px 13px;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 10px;
+  color: #a9bdd8;
+  background: rgba(59, 130, 246, 0.06);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
