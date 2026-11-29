@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import com.precisionauto.booking.dto.ServiceRecordRequest;
 
-@FeignClient(name = "SERVICE-RECORD")
+@FeignClient(name = "SERVICE-RECORD", url = "${SERVICE_RECORD_URL:}")
 public interface ServiceRecordClient {
 
     @PostMapping("/records")

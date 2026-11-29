@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.precisionauto.record.dto.UserEmailResponse;
 
-@FeignClient(name = "AUTH-SERVICE")
+@FeignClient(name = "AUTH-SERVICE", url = "${AUTH_SERVICE_URL:}")
 public interface AuthClient {
 
     @GetMapping("/auth/users/{username}/email")
