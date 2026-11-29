@@ -22,6 +22,17 @@ All containers run on the shared Docker Compose bridge network and communicate u
 - `api-gateway` routes requests via Eureka (`lb://AUTH-SERVICE`, `lb://BOOKING-SERVICE`, `lb://SERVICE-RECORD`, `lb://BILLING-SERVICE`).
 - `infra/postgres/init-dbs.sql` initializes all four databases on first container startup.
 
+### Multi-Stage Build Process (Render & GitHub Compatible)
+Each backend `Dockerfile` builds its own JAR directly from source—**no prebuilt `target/*.jar` files are required in GitHub**:
+1. **Build Stage (`maven:3.9.9-eclipse-temurin-17-alpine`)**:
+   - Configures a fast Maven Central mirror (`maven-central.storage-download.googleapis.com`) to prevent `429 Too Many Requests` rate limits during parallel builds.
+   - Copies `pom.xml` and runs `mvn dependency:go-offline -B` with BuildKit cache (`/root/.m2`) so dependencies are cached across builds.
+   - Copies `src` and runs `mvn package -DskipTests -B`.
+2. **Runtime Stage (`eclipse-temurin:17-jre-alpine`)**:
+   - Copies only the compiled JAR from `/app/target/*.jar` to `/app/app.jar` and starts the Spring Boot service.
+
+The frontend `Dockerfile` similarly uses a multi-stage `node:22-alpine` build (`npm ci && npm run build`) followed by `nginx:1.27-alpine`.
+
 ## 3. Configure Environment Variables
 1. Copy `.env.example` to `.env`:
    ```powershell
